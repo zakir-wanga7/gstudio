@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1530">
+<title>استوديو الجرافيك</title>
+<style>
+:root { --sand:#f4efec; --ink:#251f21; --ink2:#585254; --line:#eae9ea; --teal:#5d9081; --red:#ed313e; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin:0; font-family:'Segoe UI', Tahoma, Arial, sans-serif; background:var(--sand); color:var(--ink); }
+.gs-shell { max-width:520px; margin:0 auto; min-height:100vh; background:#fff; box-shadow:0 0 40px rgba(0,0,0,.06); }
+.gs-topbar { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); padding:14px 18px; display:flex; align-items:center; gap:12px; }
+.gs-topbar h1 { font-size:17px; margin:0; flex:1; }
+.gs-back { border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 12px; font:inherit; font-size:13px; cursor:pointer; text-decoration:none; color:var(--ink); }
+.gs-body { padding:18px; }
+.gs-hero { width:100%; border-radius:14px; display:block; margin:12px 0 18px; }
+.gs-intro { font-size:14px; line-height:23px; color:var(--ink2); margin:8px 0 16px; }
+.gs-fact { color:var(--teal); font-weight:600; font-size:13px; margin:4px 0; }
+.gs-sec { margin:22px 0 8px; font-size:15px; font-weight:700; }
+.gs-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.gs-tool { display:flex; flex-direction:column; gap:4px; padding:14px; border:1px solid var(--line); border-radius:12px; text-decoration:none; color:inherit; background:#fff; }
+.gs-tool-icon { font-size:26px; }
+.gs-tool-name { font-weight:700; font-size:14px; }
+.gs-tool-desc { font-size:12px; color:var(--ink2); line-height:18px; }
+.gs-btn { appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; padding:10px 14px; font:inherit; font-size:13px; min-height:44px; cursor:pointer; text-decoration:none; display:inline-block; text-align:center; }
+.gs-primary { background:var(--teal); border-color:var(--teal); color:#fff; font-weight:600; }
+.gs-danger { color:var(--red); border-color:var(--red); }
+.gs-row-btns { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.gs-canvas { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; touch-action:none; background:#fff; }
+.gs-logo-canvas { max-width:320px; margin-inline:auto; }
+.gs-slider { display:block; margin:12px 0; }
+.gs-slider-label { display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; }
+.gs-slider input[type=range] { width:100%; height:32px; }
+.gs-input { width:100%; font:inherit; font-size:15px; padding:12px; border:1px solid var(--line); border-radius:8px; margin:6px 0; background:#fff; color:var(--ink); }
+.gs-swatches { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0; }
+.gs-swatch { width:44px; height:44px; border-radius:10px; border:2px solid var(--line); cursor:pointer; padding:0; }
+.gs-swatch.is-on { outline:3px solid var(--teal); outline-offset:2px; }
+.gs-hint { font-size:12px; color:var(--ink2); margin:6px 0; line-height:18px; }
+.gs-result img { display:block; width:100%; border-radius:8px; border:2px solid var(--teal); margin-top:10px; }
+.gs-checker { background:repeating-conic-gradient(#eee 0% 25%, #fff 0% 50%) 0 0/24px 24px; border-radius:8px; }
+.gs-check { display:flex; gap:8px; align-items:center; font-size:13px; min-height:44px; }
+.gs-lesson { border:1px solid var(--line); border-radius:10px; margin:8px 0; overflow:hidden; background:#fff; }
+.gs-lesson.is-done { border-color:var(--teal); }
+.gs-lesson-head { display:flex; justify-content:space-between; align-items:center; width:100%; padding:14px; background:#fff; border:0; font:inherit; font-weight:600; cursor:pointer; min-height:48px; text-align:right; color:var(--ink); }
+.gs-lesson-full { padding:2px 14px 12px; font-size:13px; line-height:21px; }
+.gs-lesson-full p { margin:8px 0; }
+.gs-task { background:var(--sand); border-radius:8px; padding:10px 12px; margin:10px 0; font-size:13px; line-height:20px; }
+.gs-course-progress { font-size:14px; margin:4px 0; }
+.gs-bar { height:10px; background:var(--line); border-radius:6px; overflow:hidden; }
+.gs-bar span { display:block; height:100%; background:var(--teal); border-radius:6px; transition:width .3s; }
+.gs-mod { margin:20px 0 4px; }
+.gs-mod-level { font-size:11px; color:var(--teal); font-weight:600; }
+.gs-mod-title { font-size:16px; font-weight:700; }
+.gs-closing { font-size:12px; color:var(--ink2); text-align:center; margin:26px 0 10px; line-height:19px; }
+.gs-group { margin-bottom:18px; }
+.gs-group > h2 { font-size:16px; margin:14px 0 8px; }
+@media (min-width:768px) { .gs-grid { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="gs-shell">
+  <div class="gs-topbar">
+    <h1 id="gs-title">استوديو الجرافيك</h1>
+    <a class="gs-back" href="#/" id="gs-back" style="display:none">رجوع</a>
+  </div>
+  <div class="gs-body" id="gs-view"></div>
+</div>
+<script>
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s);
+const view = $('#gs-view'), titleEl = $('#gs-title'), backEl = $('#gs-back');
+const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const SWATCHES = ['#251f21','#ffffff','#ed313e','#e8890c','#f2c518','#2e9e5b','#2f7fd6','#7b4fd6','#d6409c','#73a89a'];
+
+function loadImageFile(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => { const img = new Image(); img.onload = () => res(img); img.onerror = rej; img.src = r.result; };
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+function uploadBtn(label, cls, onFile) {
+  const wrap = document.createElement('span');
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = 'image/*'; input.style.display = 'none';
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'gs-btn ' + (cls || 'gs-primary'); btn.textContent = label;
+  btn.onclick = () => input.click();
+  input.onchange = () => { const f = input.files && input.files[0]; if (f) onFile(f); input.value = ''; };
+  wrap.appendChild(input); wrap.appendChild(btn);
+  return wrap;
+}
+function sliderRow(label, min, max, val, fmt, onChange) {
+  const l = document.createElement('label'); l.className = 'gs-slider';
+  const span = document.createElement('span'); span.className = 'gs-slider-label';
+  const name = document.createElement('span'); name.textContent = label;
+  const bdi = document.createElement('bdi'); bdi.dir = 'ltr'; bdi.textContent = fmt ? fmt(val) : val;
+  span.appendChild(name); span.appendChild(bdi);
+  const input = document.createElement('input');
+  input.type = 'range'; input.dir = 'ltr'; input.min = min; input.max = max; input.value = val;
+  input.oninput = () => { bdi.textContent = fmt ? fmt(+input.value) : input.value; onChange(+input.value); };
+  l.appendChild(span); l.appendChild(input);
+  return l;
+}
+function swatchRow(current, onPick) {
+  const row = document.createElement('div'); row.className = 'gs-swatches';
+  SWATCHES.forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'gs-swatch' + (c === current ? ' is-on' : ''); b.style.background = c;
+    b.onclick = () => { row.querySelectorAll('.gs-swatch').forEach((x) => x.classList.remove('is-on')); b.classList.add('is-on'); onPick(c); };
+    row.appendChild(b);
+  });
+  return row;
+}
+function group(title) {
+  const g = document.createElement('div'); g.className = 'gs-group';
+  if (title) { const h = document.createElement('h2'); h.textContent = title; g.appendChild(h); }
+  return g;
+}
+function showResult(container, dataURL, note) {
+  container.innerHTML = '';
+  const div = document.createElement('div'); div.className = 'gs-result';
+  const img = document.createElement('img'); img.src = dataURL; img.alt = 'النتيجة';
+  const p = document.createElement('p'); p.className = 'gs-hint';
+  p.textContent = 'اضغط مطولًا على الصورة واختر «حفظ» أو «إضافة إلى الصور».' + (note ? ' ' + note : '');
+  div.appendChild(img); div.appendChild(p);
+  container.appendChild(div);
+  div.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+/* ---------- home ---------- */
+const TOOLS = [
+  { route: '/editor', icon: '🎨', name: 'تعديل الصور', desc: 'فلاتر وسطوع وتباين وتدوير ومقاسات جاهزة' },
+  { route: '/poster', icon: '🪧', name: 'صانع البوسترات', desc: 'خلفيات ونصوص متحركة لتصميم بوستر أو منشور' },
+  { route: '/bg', icon: '✂️', name: 'إزالة الخلفية', desc: 'امسح خلفية أي صورة واحفظها شفافة' },
+  { route: '/logo', icon: '⭐', name: 'صانع الشعارات', desc: 'شعار باسمك أو حرفك في ثوانٍ' },
+  { route: '/course', icon: '📚', name: 'كورس الجرافيك', desc: 'كورس كامل ١٨ درسًا بتمارين عملية ومتابعة تقدم' },
+];
+const HERO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><rect width="800" height="500" rx="24" fill="#1c1530"/><circle cx="400" cy="230" r="90" fill="#e8890c"/><path d="M280 330 L370 220 L430 300 L480 240 L540 330 Z" fill="#2e9e8f"/><rect x="180" y="380" width="120" height="34" rx="10" fill="#7b4fd6"/><rect x="330" y="380" width="120" height="34" rx="10" fill="#2e9e8f"/><rect x="480" y="380" width="120" height="34" rx="10" fill="#f2c518"/><path d="M620 120 l14 30 32 4 -24 22 6 32 -28 -16 -28 16 6 -32 -24 -22 32 -4 Z" fill="#f2c518"/><rect x="120" y="100" width="34" height="110" rx="10" fill="#73a89a" transform="rotate(-18 137 155)"/><rect x="165" y="90" width="34" height="110" rx="10" fill="#ed313e" transform="rotate(-10 182 145)"/></svg>');
+
+function renderHome() {
+  titleEl.textContent = 'استوديو الجرافيك'; backEl.style.display = 'none';
+  view.innerHTML =
+    '<p class="gs-fact">خمس أدوات، مجانية بالكامل</p>' +
+    '<p class="gs-intro">كل أدوات التصميم في مكان واحد على موبايلك: عدّل صورك، صمّم بوستر أو شعار، امسح الخلفية، واتعلم الجرافيك بكورس كامل، من غير أي موقع تاني أو تسجيل.</p>' +
+    '<img class="gs-hero" alt="استوديو الجرافيك" src="' + HERO_SVG + '">' +
+    '<div class="gs-sec">الأدوات</div><div class="gs-grid" id="gs-tools"></div>' +
+    '<p class="gs-closing">كل حاجة بتشتغل جوه الصفحة دي على جهازك، وصورك مش بتتبعت لأي مكان.</p>';
+  const grid = $('#gs-tools');
+  TOOLS.forEach((t) => {
+    const a = document.createElement('a');
+    a.className = 'gs-tool'; a.href = '#' + t.route;
+    a.innerHTML = '<span class="gs-tool-icon" aria-hidden="true">' + t.icon + '</span><span class="gs-tool-name">' + t.name + '</span><span class="gs-tool-desc">' + t.desc + '</span>';
+    grid.appendChild(a);
+  });
+}
+
+/* ---------- photo editor ---------- */
+const ED_SIZES = [
+  { id:'orig', name:'المقاس الأصلي', w:0, h:0 },
+  { id:'post', name:'منشور مربع 1080', w:1080, h:1080 },
+  { id:'story', name:'ستوري 1080×1920', w:1080, h:1920 },
+  { id:'wide', name:'عريض 1920×1080', w:1920, h:1080 },
+];
+function renderEditor() {
+  titleEl.textContent = 'تعديل الصور'; backEl.style.display = '';
+  view.innerHTML = '';
+  const st = { img:null, bright:100, contrast:100, sat:100, gray:0, sepia:0, blur:0, rot:0, flip:false, sizeId:'orig' };
+  const gStart = group('ابدأ');
+  gStart.appendChild(uploadBtn('اختار صورة من موبايلك', 'gs-primary', (f) => loadImageFile(f).then((i) => { st.img = i; st.rot = 0; st.flip = false; build(); })));
+  view.appendChild(gStart);
+  let canvas = null;
+  function draw() {
+    if (!canvas || !st.img) return;
+    const preset = ED_SIZES.find((s) => s.id === st.sizeId);
+    const rotated = st.rot % 2 === 1;
+    let cw = preset.w || st.img.naturalWidth, ch = preset.h || st.img.naturalHeight;
+    if (rotated && st.sizeId === 'orig') { cw = st.img.naturalHeight; ch = st.img.naturalWidth; }
+    canvas.width = cw; canvas.height = ch;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
+    ctx.filter = 'brightness(' + st.bright + '%) contrast(' + st.contrast + '%) saturate(' + st.sat + '%) grayscale(' + st.gray + '%) sepia(' + st.sepia + '%) blur(' + st.blur + 'px)';
+    ctx.save(); ctx.translate(cw/2, ch/2); ctx.rotate(st.rot * Math.PI / 2); ctx.scale(st.flip ? -1 : 1, 1);
+    const iw = rotated ? st.img.naturalHeight : st.img.naturalWidth, ih = rotated ? st.img.naturalWidth : st.img.naturalHeight;
+    const sc = Math.max(cw/iw, ch/ih);
+    ctx.drawImage(st.img, -iw*sc/2, -ih*sc/2, iw*sc, ih*sc);
+    ctx.restore();
+  }
+  function build() {
+    view.innerHTML = '';
+    const gImg = group('الصورة');
+    canvas = document.createElement('canvas'); canvas.className = 'gs-canvas';
+    gImg.appendChild(canvas); view.appendChild(gImg);
+    const gF = group('الفلاتر');
+    gF.appendChild(sliderRow('السطوع', 20, 200, st.bright, (v)=>v+'%', (v)=>{st.bright=v;draw();}));
+    gF.appendChild(sliderRow('التباين', 20, 200, st.contrast, (v)=>v+'%', (v)=>{st.contrast=v;draw();}));
+    gF.appendChild(sliderRow('التشبع', 0, 200, st.sat, (v)=>v+'%', (v)=>{st.sat=v;draw();}));
+    gF.appendChild(sliderRow('أبيض وأسود', 0, 100, st.gray, (v)=>v+'%', (v)=>{st.gray=v;draw();}));
+    gF.appendChild(sliderRow('سيبيا', 0, 100, st.sepia, (v)=>v+'%', (v)=>{st.sepia=v;draw();}));
+    gF.appendChild(sliderRow('تمويه', 0, 10, st.blur, null, (v)=>{st.blur=v;draw();}));
+    view.appendChild(gF);
+    const gR = group('تدوير وقلب ومقاس');
+    const row1 = document.createElement('div'); row1.className = 'gs-row-btns';
+    const bRot = document.createElement('button'); bRot.className='gs-btn'; bRot.textContent='تدوير 90°'; bRot.onclick=()=>{st.rot=(st.rot+1)%4;draw();};
+    const bFlip = document.createElement('button'); bFlip.className='gs-btn'; bFlip.textContent='قلب أفقي'; bFlip.onclick=()=>{st.flip=!st.flip;draw();};
+    row1.appendChild(bRot); row1.appendChild(bFlip); gR.appendChild(row1);
+    const row2 = document.createElement('div'); row2.className='gs-row-btns';
+    ED_SIZES.forEach((s) => {
+      const b = document.createElement('button');
+      b.className = 'gs-btn' + (s.id===st.sizeId?' gs-primary':''); b.textContent = s.name;
+      b.onclick = () => { st.sizeId = s.id; build(); draw(); };
+      row2.appendChild(b);
+    });
+    gR.appendChild(row2); view.appendChild(gR);
+    const gE = group('التصدير');
+    const row3 = document.createElement('div'); row3.className='gs-row-btns';
+    const bExp = document.createElement('button'); bExp.className='gs-btn gs-primary'; bExp.textContent='تجهيز الصورة النهائية';
+    const resBox = document.createElement('div');
+    bExp.onclick = () => showResult(resBox, canvas.toDataURL('image/png'));
+    row3.appendChild(bExp);
+    row3.appendChild(uploadBtn('صورة تانية', '', (f) => loadImageFile(f).then((i)=>{st.img=i;st.rot=0;st.flip=false;build();draw();})));
+    gE.appendChild(row3); gE.appendChild(resBox); view.appendChild(gE);
+    draw();
+  }
+}
+
+/* ---------- poster maker ---------- */
+const GRADS = [
+  { name:'ليلي', stops:['#1c1530','#4a2a6b'] }, { name:'غروب', stops:['#e8890c','#d6409c'] },
+  { name:'بحر', stops:['#0f4c5c','#2f9e8f'] }, { name:'رملي', stops:['#f4efec','#d9c9b8'] },
+  { name:'ناري', stops:['#7a1010','#ed313e'] }, { name:'سماوي', stops:['#123a6d','#2f7fd6'] },
+];
+const PW = 1080, PH = 1350;
+function renderPoster() {
+  titleEl.textContent = 'صانع البوسترات'; backEl.style.display = '';
+  view.innerHTML = '';
+  const st = { bgIndex:0, bgImg:null, layers:[{id:1,text:'اكتب عنوانك هنا',x:50,y:50,size:72,color:'#ffffff',bold:true}], sel:1, nextId:2, showSel:true };
+  let canvas = null;
+  function cur() { return st.layers.find((l) => l.id === st.sel); }
+  function draw() {
+    if (!canvas) return;
+    canvas.width = PW; canvas.height = PH;
+    const ctx = canvas.getContext('2d');
+    if (st.bgImg) {
+      const sc = Math.max(PW/st.bgImg.naturalWidth, PH/st.bgImg.naturalHeight);
+      ctx.drawImage(st.bgImg, (PW-st.bgImg.naturalWidth*sc)/2, (PH-st.bgImg.naturalHeight*sc)/2, st.bgImg.naturalWidth*sc, st.bgImg.naturalHeight*sc);
+    } else {
+      const g = ctx.createLinearGradient(0,0,PW,PH);
+      g.addColorStop(0, GRADS[st.bgIndex].stops[0]); g.addColorStop(1, GRADS[st.bgIndex].stops[1]);
+      ctx.fillStyle = g; ctx.fillRect(0,0,PW,PH);
+    }
+    st.layers.forEach((l) => {
+      ctx.font = (l.bold?'700':'400') + ' ' + l.size + "px 'Segoe UI', Tahoma, Arial, sans-serif";
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+      ctx.fillStyle = l.color;
+      const x = l.x/100*PW, y = l.y/100*PH;
+      ctx.fillText(l.text, x, y, PW*0.92);
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      if (l.id === st.sel && st.showSel) {
+        const w = Math.min(ctx.measureText(l.text).width, PW*0.92);
+        ctx.strokeStyle = '#73a89a'; ctx.lineWidth = 4; ctx.setLineDash([14,10]);
+        ctx.strokeRect(x-w/2-24, y-l.size*0.8, w+48, l.size*1.6);
+        ctx.setLineDash([]);
+      }
+    });
+  }
+  function toPct(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x:(e.clientX-r.left)/r.width*100, y:(e.clientY-r.top)/r.height*100 };
+  }
+  let dragOff = null;
+  function onDown(e) {
+    const p = toPct(e);
+    const hit = [...st.layers].reverse().find((l) => Math.abs(l.x-p.x)<30 && Math.abs(l.y-p.y)<8);
+    if (hit) { st.sel = hit.id; dragOff = { dx:hit.x-p.x, dy:hit.y-p.y }; buildControls(); draw(); e.preventDefault(); }
+  }
+  function onMove(e) {
+    if (!dragOff) return;
+    const p = toPct(e); const l = cur(); if (!l) return;
+    l.x = Math.min(95, Math.max(5, p.x+dragOff.dx)); l.y = Math.min(97, Math.max(3, p.y+dragOff.dy));
+    draw(); e.preventDefault();
+  }
+  function onUp() { dragOff = null; }
+  const controlsBox = document.createElement('div');
+  function buildControls() {
+    controlsBox.innerHTML = '';
+    const l = cur(); if (!l) return;
+    const gT = group('النصوص');
+    const inp = document.createElement('input'); inp.className='gs-input'; inp.type='text'; inp.value=l.text;
+    inp.oninput = () => { l.text = inp.value; draw(); };
+    gT.appendChild(inp);
+    gT.appendChild(sliderRow('حجم الخط', 28, 200, l.size, null, (v)=>{l.size=v;draw();}));
+    const pC = document.createElement('p'); pC.className='gs-hint'; pC.textContent='لون النص'; gT.appendChild(pC);
+    gT.appendChild(swatchRow(l.color, (c)=>{l.color=c;draw();}));
+    const row = document.createElement('div'); row.className='gs-row-btns';
+    const bBold = document.createElement('button'); bBold.className='gs-btn'+(l.bold?' gs-primary':''); bBold.textContent='عريض';
+    bBold.onclick=()=>{l.bold=!l.bold;buildControls();draw();};
+    const bAdd = document.createElement('button'); bAdd.className='gs-btn'; bAdd.textContent='إضافة نص';
+    bAdd.onclick=()=>{const id=st.nextId++;st.layers.push({id,text:'نص جديد',x:50,y:70,size:48,color:'#ffffff',bold:false});st.sel=id;buildControls();draw();};
+    row.appendChild(bBold); row.appendChild(bAdd);
+    if (st.layers.length>1) {
+      const bDel = document.createElement('button'); bDel.className='gs-btn gs-danger'; bDel.textContent='مسح النص';
+      bDel.onclick=()=>{st.layers=st.layers.filter((x)=>x.id!==st.sel);st.sel=st.layers[0].id;buildControls();draw();};
+      row.appendChild(bDel);
+    }
+    gT.appendChild(row);
+    controlsBox.appendChild(gT);
+  }
+  const gP = group('البوستر');
+  const hint = document.createElement('p'); hint.className='gs-hint'; hint.textContent='اسحب أي نص على البوستر عشان تحركه.'; gP.appendChild(hint);
+  canvas = document.createElement('canvas'); canvas.className='gs-canvas'; canvas.style.cursor='move';
+  canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointerleave', onUp);
+  gP.appendChild(canvas); view.appendChild(gP);
+  const gB = group('الخلفية');
+  const gradRow = document.createElement('div'); gradRow.className='gs-swatches';
+  GRADS.forEach((g, i) => {
+    const b = document.createElement('button'); b.type='button';
+    b.className='gs-swatch'+(i===st.bgIndex?' is-on':'');
+    b.style.background='linear-gradient(135deg,'+g.stops[0]+','+g.stops[1]+')';
+    b.setAttribute('aria-label', g.name);
+    b.onclick=()=>{st.bgImg=null;st.bgIndex=i;gradRow.querySelectorAll('.gs-swatch').forEach((x)=>x.classList.remove('is-on'));b.classList.add('is-on');draw();};
+    gradRow.appendChild(b);
+  });
+  gB.appendChild(gradRow);
+  gB.appendChild(uploadBtn('أو ارفع صورة خلفية', '', (f)=>loadImageFile(f).then((i)=>{st.bgImg=i;draw();})));
+  view.appendChild(gB);
+  view.appendChild(controlsBox); buildControls();
+  const gE = group('التصدير');
+  const bExp = document.createElement('button'); bExp.className='gs-btn gs-primary'; bExp.textContent='تجهيز البوستر النهائي';
+  const resBox = document.createElement('div');
+  bExp.onclick=()=>{st.showSel=false;draw();showResult(resBox,canvas.toDataURL('image/png'));st.showSel=true;draw();};
+  gE.appendChild(bExp); gE.appendChild(resBox); view.appendChild(gE);
+  draw();
+}
+
+/* ---------- background remover ---------- */
+function renderBg() {
+  titleEl.textContent = 'إزالة الخلفية'; backEl.style.display = '';
+  view.innerHTML = '';
+  const st = { img:null, picked:null, tol:60 };
+  let canvas = null;
+  const gStart = group('ابدأ');
+  gStart.appendChild(uploadBtn('اختار صورة', 'gs-primary', (f)=>loadImageFile(f).then((i)=>{st.img=i;st.picked=null;build();})));
+  view.appendChild(gStart);
+  function draw() {
+    if (!canvas || !st.img) return;
+    const sc = Math.min(1, 1000/st.img.naturalWidth);
+    canvas.width = Math.round(st.img.naturalWidth*sc); canvas.height = Math.round(st.img.naturalHeight*sc);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(st.img, 0, 0, canvas.width, canvas.height);
+    if (st.picked) {
+      const data = ctx.getImageData(0,0,canvas.width,canvas.height); const d = data.data; const p = st.picked;
+      for (let i=0;i<d.length;i+=4) {
+        const dist = Math.sqrt((d[i]-p[0])**2 + (d[i+1]-p[1])**2 + (d[i+2]-p[2])**2);
+        if (dist < st.tol) d[i+3] = 0;
+        else if (dist < st.tol*1.5) d[i+3] = Math.round(255*((dist-st.tol)/(st.tol*0.5)));
+      }
+      ctx.putImageData(data, 0, 0);
+    }
+  }
+  function build() {
+    view.innerHTML = '';
+    const gI = group('الصورة');
+    const h = document.createElement('p'); h.className='gs-hint';
+    h.textContent = 'اضغط على لون الخلفية في الصورة عشان يتمسح. زوّد أو قلّل «قوة المسح» لو محتاج.'; gI.appendChild(h);
+    const chk = document.createElement('div'); chk.className='gs-checker';
+    canvas = document.createElement('canvas'); canvas.className='gs-canvas';
+    canvas.addEventListener('pointerdown', (e) => {
+      const r = canvas.getBoundingClientRect();
+      const x = Math.floor((e.clientX-r.left)/r.width*canvas.width), y = Math.floor((e.clientY-r.top)/r.height*canvas.height);
+      const p = canvas.getContext('2d').getImageData(x,y,1,1).data;
+      st.picked = [p[0],p[1],p[2]]; draw();
+    });
+    chk.appendChild(canvas); gI.appendChild(chk); view.appendChild(gI);
+    const gT = group('قوة المسح');
+    gT.appendChild(sliderRow('قوة المسح', 10, 200, st.tol, null, (v)=>{st.tol=v;draw();}));
+    const row = document.createElement('div'); row.className='gs-row-btns';
+    const bUndo = document.createElement('button'); bUndo.className='gs-btn'; bUndo.textContent='تراجع عن المسح';
+    bUndo.onclick=()=>{st.picked=null;draw();};
+    row.appendChild(bUndo);
+    row.appendChild(uploadBtn('صورة تانية', '', (f)=>loadImageFile(f).then((i)=>{st.img=i;st.picked=null;build();})));
+    gT.appendChild(row); view.appendChild(gT);
+    const gE = group('التصدير');
+    const bExp = document.createElement('button'); bExp.className='gs-btn gs-primary'; bExp.textContent='تجهيز الصورة الشفافة';
+    const resBox = document.createElement('div');
+    bExp.onclick=()=>showResult(resBox, canvas.toDataURL('image/png'), 'الصورة محفوظة بخلفية شفافة (PNG).');
+    gE.appendChild(bExp); gE.appendChild(resBox); view.appendChild(gE);
+    draw();
+  }
+}
+
+/* ---------- logo maker ---------- */
+const SHAPES = [
+  { id:'none', name:'من غير شكل' }, { id:'circle', name:'دائرة' }, { id:'ring', name:'إطار دائري' },
+  { id:'square', name:'مربع' }, { id:'shield', name:'درع' }, { id:'star', name:'نجمة' }, { id:'hex', name:'سداسي' },
+];
+function drawShape(ctx, id, cx, cy, r, color) {
+  ctx.fillStyle = color; ctx.strokeStyle = color; ctx.beginPath();
+  if (id==='circle') ctx.arc(cx,cy,r,0,Math.PI*2);
+  else if (id==='ring') { ctx.lineWidth=r*0.14; ctx.arc(cx,cy,r*0.86,0,Math.PI*2); ctx.stroke(); return; }
+  else if (id==='square') ctx.rect(cx-r*0.85, cy-r*0.85, r*1.7, r*1.7);
+  else if (id==='shield') { ctx.moveTo(cx,cy-r); ctx.lineTo(cx+r*0.85,cy-r*0.45); ctx.lineTo(cx+r*0.7,cy+r*0.5); ctx.lineTo(cx,cy+r); ctx.lineTo(cx-r*0.7,cy+r*0.5); ctx.lineTo(cx-r*0.85,cy-r*0.45); ctx.closePath(); }
+  else if (id==='star') { for (let i=0;i<10;i++){const rr=i%2===0?r:r*0.45;const a=-Math.PI/2+i*Math.PI/5;ctx[i===0?'moveTo':'lineTo'](cx+rr*Math.cos(a),cy+rr*Math.sin(a));} ctx.closePath(); }
+  else if (id==='hex') { for (let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;ctx[i===0?'moveTo':'lineTo'](cx+r*Math.cos(a),cy+r*Math.sin(a));} ctx.closePath(); }
+  ctx.fill();
+}
+function renderLogo() {
+  titleEl.textContent = 'صانع الشعارات'; backEl.style.display = '';
+  view.innerHTML = '';
+  const st = { text:'شعارك', shape:'circle', bg:'#251f21', fg:'#f2c518', transparent:true };
+  const S = 1024; let canvas = null;
+  function draw() {
+    if (!canvas) return;
+    canvas.width = S; canvas.height = S;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0,0,S,S);
+    if (!st.transparent) { ctx.fillStyle='#fff'; ctx.fillRect(0,0,S,S); }
+    const cx = S/2;
+    if (st.shape !== 'none') drawShape(ctx, st.shape, cx, S/2-60, S*0.3, st.bg);
+    const t = st.text.trim();
+    if (t) {
+      const inShape = st.shape !== 'none';
+      ctx.fillStyle = inShape ? st.fg : st.bg;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      if (inShape) {
+        ctx.font = "700 " + Math.round(S*0.28) + "px 'Segoe UI', Tahoma, Arial, sans-serif";
+        ctx.fillText(t, cx, S/2-60, S*0.42);
+        if (t.length > 1) { ctx.font = "400 " + Math.round(S*0.07) + "px 'Segoe UI', Tahoma, Arial, sans-serif"; ctx.fillStyle = st.bg; ctx.fillText(t, cx, S*0.82, S*0.8); }
+      } else {
+        ctx.font = "700 " + Math.round(S*0.2) + "px 'Segoe UI', Tahoma, Arial, sans-serif";
+        ctx.fillText(t, cx, S/2-40, S*0.9);
+      }
+    }
+  }
+  const gL = group('الشعار');
+  const chk = document.createElement('div'); chk.className='gs-checker';
+  canvas = document.createElement('canvas'); canvas.className='gs-canvas gs-logo-canvas';
+  chk.appendChild(canvas); gL.appendChild(chk); view.appendChild(gL);
+  const gC = group('المحتوى');
+  const inp = document.createElement('input'); inp.className='gs-input'; inp.type='text'; inp.value=st.text; inp.placeholder='اسمك أو حرفك';
+  inp.oninput=()=>{st.text=inp.value;draw();};
+  gC.appendChild(inp);
+  const row = document.createElement('div'); row.className='gs-row-btns';
+  SHAPES.forEach((s) => {
+    const b = document.createElement('button');
+    b.className='gs-btn'+(s.id===st.shape?' gs-primary':''); b.textContent=s.name;
+    b.onclick=()=>{st.shape=s.id;row.querySelectorAll('.gs-btn').forEach((x)=>x.classList.remove('gs-primary'));b.classList.add('gs-primary');draw();};
+    row.appendChild(b);
+  });
+  gC.appendChild(row); view.appendChild(gC);
+  const gCol = group('الألوان');
+  const p1 = document.createElement('p'); p1.className='gs-hint'; p1.textContent='لون الشكل'; gCol.appendChild(p1);
+  gCol.appendChild(swatchRow(st.bg,(c)=>{st.bg=c;draw();}));
+  const p2 = document.createElement('p'); p2.className='gs-hint'; p2.textContent='لون الحرف'; gCol.appendChild(p2);
+  gCol.appendChild(swatchRow(st.fg,(c)=>{st.fg=c;draw();}));
+  const lab = document.createElement('label'); lab.className='gs-check';
+  const cb = document.createElement('input'); cb.type='checkbox'; cb.checked=true;
+  cb.onchange=()=>{st.transparent=cb.checked;draw();};
+  lab.appendChild(cb); lab.appendChild(document.createTextNode(' خلفية شفافة'));
+  gCol.appendChild(lab); view.appendChild(gCol);
+  const gE = group('التصدير');
+  const bExp = document.createElement('button'); bExp.className='gs-btn gs-primary'; bExp.textContent='تجهيز الشعار النهائي';
+  const resBox = document.createElement('div');
+  bExp.onclick=()=>showResult(resBox,canvas.toDataURL('image/png'));
+  gE.appendChild(bExp); gE.appendChild(resBox); view.appendChild(gE);
+  draw();
+}
+
+/* ---------- course ---------- */
+const COURSE = [
+  { level:'المستوى الأول', title:'أساسيات التصميم', lessons:[
+    { id:'m1l1', title:'ما هو التصميم الجرافيكي؟', what:'التصميم الجرافيكي هو توصيل رسالة بالصورة: ترتيب النص واللون والصورة والمساحة عشان فكرة توصل بسرعة وبوضوح.', why:'لما تفهم إن التصميم تواصل مش زخرفة، كل قرار هتاخده هيبقى ليه سبب، وده الفرق بين مصمم وحد بيجرب.', example:'بص على أي إعلان عجبك: هتلاقي عنصر واحد بيلفت عينك الأول، وبعدين بتقرا الباقي بالترتيب اللي المصمم قصده.', task:'افتح صانع البوسترات وصمّم أول بوستر ليك: عنوان واحد قصير على خلفية من الجاهزة. من غير أي تفاصيل زيادة.', tool:'/poster', toolName:'صانع البوسترات' },
+    { id:'m1l2', title:'عناصر التصميم الخمسة', what:'أي تصميم مكوّن من: شكل، لون، نص، صورة، ومساحة. الشكل بيبني، اللون بيحسّس، النص بيشرح، الصورة بتوضح، والمساحة بترتّب.', why:'لما تعرف العناصر دي، هتقدر تحلل أي تصميم قدامك وتفهم ليه ناجح أو فاشل، وده أسرع طريق للتعلم.', example:'شعار نايكي: شكل واحد، لون واحد، من غير نص. عنصران فقط وكفاية.', task:'صمّم بوستر بعنصرين فقط: خلفية بلون واحد ونص واحد. قاوم إغراء إضافة أي حاجة تالتة.', tool:'/poster', toolName:'صانع البوسترات' },
+    { id:'m1l3', title:'قاعدة البساطة', what:'كل عنصر في التصميم لازم يكون ليه دور. لو تقدر تشيل عنصر والرسالة لسه واضحة، شيله.', why:'العين بتلاقي التصميم البسيط أريح وأسرع فهمًا، والتصميم المزدحم بيتخطى.', example:'قارن بوستر فيه عنوان و٣ أسطر وصورتين ببوستر فيه عنوان واحد وصورة واحدة: التاني بيكسب كل مرة.', task:'خد البوستر اللي عملته في الدرس الأول واحذف منه نص أو عنصر. هتلاقيه أحلى.', tool:'/poster', toolName:'صانع البوسترات' },
+  ] },
+  { level:'المستوى الثاني', title:'الألوان', lessons:[
+    { id:'m2l1', title:'عجلة الألوان', what:'الألوان الأساسية (أحمر، أصفر، أزرق) بتخلط وتدي الثانوية (برتقالي، أخضر، بنفسجي). العجلة بترتبهم في دائرة بتوضح علاقتهم.', why:'اختيار الألوان مش ذوق عشوائي: فيه علاقات ثابتة (متكاملة ومتجاورة) بتضمن نتيجة حلوة.', example:'الأزرق والبرتقالي متكاملان وبتشوفهم في بوسترات الأفلام كتير لأنهم بيدوا أقوى تباين.', task:'صمّم بوستر بلونين متكاملين: لون للخلفية ولون للنص. جرب الأزرق مع البرتقالي أو البنفسجي مع الأصفر.', tool:'/poster', toolName:'صانع البوسترات' },
+    { id:'m2l2', title:'قاعدة 60-30-10', what:'وزّع الألوان: 60% لون أساسي (الخلفية)، 30% لون ثانوي (العناصر)، 10% لون مميز للتفاصيل المهمة.', why:'القاعدة دي بتخلي التصميم متوازن ومريح للعين من غير ما تحسبها.', example:'صفحة بيضاء (60%) مع عنوان أسود كبير (30%) وزر أحمر صغير (10%): عينك بتروح للزر فورًا.', task:'صمّم بوستر ملتزم بالقاعدة: خلفية هادية، نص بلون واضح، وكلمة واحدة مهمة بلون مختلف صارخ.', tool:'/poster', toolName:'صانع البوسترات' },
+    { id:'m2l3', title:'سيكولوجية الألوان', what:'كل لون بيوصل إحساس: الأحمر حماس واستعجال، الأزرق ثقة وهدوء، الأخضر طبيعة وصحة، الأصفر تفاؤل، الأسود فخامة، البرتقالي طاقة وشباب.', why:'اللون الغلط بيوصل رسالة غلط حتى لو التصميم حلو. لون البنك مش لون محل الآيس كريم.', example:'معظم البنوك زرقاء (ثقة) ومعظم عروض الخصومات حمراء (استعجال).', task:'تخيل علامة لكافيه وصمّم لها شعار بألوان دافية (بني، برتقالي، ذهبي)، بعدين جرب نفس الشعار بالأزرق ولاحظ الفرق.', tool:'/logo', toolName:'صانع الشعارات' },
+  ] },
+  { level:'المستوى الثالث', title:'الخطوط والنصوص', lessons:[
+    { id:'m3l1', title:'قاعدة الخطين', what:'استخدم خطين كحد أقصى في التصميم الواحد: خط واضح قوي للعناوين وخط بسيط للنصوص.', why:'كترة الخطوط بتشتت وبتدي إحساس فوضوي. الاتساق في الخط بيبني هوية.', example:'بص على أي مجلة محترمة: عنوانها بخط مميز ثابت والمقالات كلها بخط واحد مريح.', task:'صمّم بوستر بنصين: عنوان بخط عريض ونص فرعي بخط عادي. ركز على وضوح الفرق بينهم.', tool:'/poster', toolName:'صانع البوسترات' },
+    { id:'m3l2', title:'الترتيب البصري للنص', what:'العنوان أكبر حجمًا، المعلومة التانية أصغر، التفاصيل أصغر. الحجم بيقول للعين تقرا إيه الأول.', why:'من غير ترتيب واضح، القارئ مش هيعرف يبدأ منين وهيعدي.', example:'بوستر حفلة: اسم الحفلة ضخم، التاريخ متوسط، المكان صغير. ترتيب الحجم هو ترتيب الأهمية.', task:'صمّم بوستر إعلان عن حدث: عنوان ضخم، سطر تفاصيل متوسط، وسطر أخير صغير. اسحبهم ورتبهم بعناية.', tool:'/poster', toolName:'صانع البوسترات' },
+    { id:'m3l3', title:'القراءة والتباين', what:'النص لازم يتقرا بسهولة: تباين قوي بين لون النص والخلفية، وحجم مناسب لشاشة الموبايل.', why:'أجمل تصميم بيفشل لو النص مش مقروء. أغلب الناس هتشوف تصميمك على موبايل وبتسرع.', example:'نص أصفر على خلفية بيضاء شكله لطيف على الكمبيوتر لكن مستحيل يتقرا في الشمس.', task:'ارفع صورة في محرر الصور وظبط سطوعها وتباينها، بعدين في صانع البوسترات حطها خلفية واكتب عليها نصًا واضح القراءة.', tool:'/editor', toolName:'محرر الصور' },
+  ] },
+  { level:'المستوى الرابع', title:'التكوين والترتيب', lessons:[
+    { id:'m4l1', title:'قاعدة الأثلاث', what:'قسّم التصميم لتسع خانات متساوية وحط العنصر المهم عند تقاطع الخطوط مش في المنتصف.', why:'العناصر عند التقاطعات بتبان أكثر حيوية وتوازن من المنتصف الثابت.', example:'الصور الفوتوغرافية المحترفة بتحط الأفق على ثلث الصورة مش في النص.', task:'صمّم بوستر وضع نصه الرئيسي فوق أو تحت المنتصف شوية (حوالي ثلث المساحة) مش في النص بالظبط.', tool:'/poster', toolName:'صانع البوسترات' },
+    { id:'m4l2', title:'قوة المساحة الفاضية', what:'المساحة الفاضية حوالين العنصر بتبرزه. الزحمة بتضعف كل العناصر.', why:'العين بتحتاج مكان تستريح فيه، والفراغ بيدي إحساس فخامة وثقة.', example:'إعلانات أبل: منتج واحد صغير في مساحة بيضاء كبيرة. الفراغ هو اللي بيخلي المنتج نجم.', task:'صمّم بوستر بعنوان قصير جدًا (كلمتين) وسيب أغلب المساحة فاضية. هتتفاجئ بقوته.', tool:'/poster', toolName:'صانع البوسترات' },
+    { id:'m4l3', title:'المحاذاة والتوازن', what:'خلّي العناصر على خطوط وهمية واحدة: بدايات النصوص على نفس المستوى، والعناصر متوزعة بتوازن يمين وشمال.', why:'المحاذاة بتخلي التصميم مرتب واحترافي حتى لو بسيط، والعشوائية بتبان فورًا.', example:'قارن قائمة طعام عناصرها متراصة على خط واحد بأخرى كل سطر فيها بادئ من مكان: الأولى مريحة والتانية مزعجة.', task:'صمّم منشور مربع بمقاس 1080 فيه 3 نصوص، كلهم محاذين لنفس المنتصف الرأسي.', tool:'/poster', toolName:'صانع البوسترات' },
+  ] },
+  { level:'المستوى الخامس', title:'الهوية البصرية', lessons:[
+    { id:'m5l1', title:'ما هي الهوية البصرية؟', what:'الهوية هي الشكل الثابت اللي الناس بتعرفك بيه: شعار، لونين أو تلاتة أساسيين، خطوط ثابتة، وأسلوب صور متكرر.', why:'الناس بتفتكر اللي بيتكرر. هوية ثابتة بتخلي كل تصميم جديد يبني على اللي قبله.', example:'تعرف إعلان كوكاكولا من اللون الأحمر قبل ما تقرا أي كلمة. ده قوة الهوية.', task:'اختار اسم لعلامة وهمية وحدد هويتها: لونين أساسيين وشكل شعار. اكتبهم عندك عشان تلتزم بيهم.', tool:'/logo', toolName:'صانع الشعارات' },
+    { id:'m5l2', title:'تصميم الشعار', what:'الشعار الكويس بسيط، سهل التذكر، وشغال صغير وكبير وبلون واحد لو احتجت.', why:'الشعار هو وش العلامة: هيتطبع ويتحط على موبايل ولافتة، فلازم يفضل واضح في كل الأحجام.', example:'أشهر الشعارات شكل واحد بسيط بلون واحد. مفيش فيها تفاصيل.', task:'صمّم شعار علامتك الوهمية بصانع الشعارات بثلاثة أشكال مختلفة (دائرة، درع، نجمة) وقارن وأختار الأقوى.', tool:'/logo', toolName:'صانع الشعارات' },
+    { id:'m5l3', title:'الاتساق', what:'كل تصميم لنفس العلامة لازم يبان إنه من نفس العيلة: نفس الألوان، نفس الخط، نفس الروح.', why:'الاتساق بيبني الثقة والتذكر. التصاميم المختلفة كل مرة بتخلي العلامة بلا شخصية.', example:'بص على حساب أي براند كبير: هتلاقي نفس الألوان والأسلوب في كل منشور.', task:'صمّم 3 بوسترات مختلفة لعلامتك الوهمية بنفس لوني الهوية ونفس أسلوب النصوص. حطهم جنب بعض واتأكد إنهم شبه بعض.', tool:'/poster', toolName:'صانع البوسترات' },
+  ] },
+  { level:'المستوى السادس', title:'نحو الاحتراف', lessons:[
+    { id:'m6l1', title:'مقاسات المنصات', what:'كل منصة ليها مقاس: المنشور المربع 1080×1080، الستوري 1080×1920، العريض 1920×1080. صمّم بالمقاس الصح من الأول.', why:'التصميم بمقاس غلط بيتقص أو يبان صغير، وده بيضيع شغلك.', example:'نفس البوستر بيتصدر مرتين: مربع للمنشور وطولي للستوري، مع إعادة ترتيب بسيطة.', task:'خد أفضل بوستر عملته وأعد تصديره بالمقاسين (مربع وستوري) باستخدام المقاسات الجاهزة في محرر الصور.', tool:'/editor', toolName:'محرر الصور' },
+    { id:'m6l2', title:'الأخطاء الشائعة', what:'أشهر أخطاء المبتدئين: ألوان كتير، خطوط كتير، نص مش مقروء على الخلفية، عناصر بلا محاذاة، وتفاصيل زيادة.', why:'معرفة الأخطاء بتوفر شهور من التجربة: هتبدأ تراجع شغلك بعين ناقد.', example:'لو لقيت تصميمك فيه 4 ألوان و3 خطوط، ارجع للقواعد: لونين وخطين ومساحة فاضية.', task:'ارجع لأول 3 تصاميم عملتها في الكورس، اختار أضعفهم، وصمّمه من جديد بقواعد الألوان والخطوط والبساطة.', tool:'/poster', toolName:'صانع البوسترات' },
+    { id:'m6l3', title:'معرض الأعمال والخطوة الجاية', what:'معرض الأعمال (Portfolio) هو أفضل 5-10 تصاميم عملتها، مرتبة ومتجمعة في مكان واحد. دي ورقتك لأي عميل.', why:'الناس بتوظف باللي شافته مش باللي سمعته. معرض قوي أهم من أي كلام.', example:'حساب بسيط فيه 10 تصاميم قوية متناسقة أفضل من حساب فيه 100 تصميم عشوائي.', task:'راجع كل اللي عملته في الكورس، اختار أفضل 5، ولو واحد فيهم ناقص حاجة ارجع حسّنه بأدوات الاستوديو. مبروك، دي بداية معرضك.', tool:'/poster', toolName:'صانع البوسترات' },
+  ] },
+];
+const LS_KEY = 'gstudio-course-v1';
+function loadProgress() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { return []; } }
+function saveProgress(arr) { try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch (e) {} }
+function renderCourse() {
+  titleEl.textContent = 'كورس الجرافيك'; backEl.style.display = '';
+  view.innerHTML = '';
+  let done = loadProgress();
+  let openId = 'm1l1';
+  const total = COURSE.reduce((n, m) => n + m.lessons.length, 0);
+  function rebuild() {
+    view.innerHTML = '';
+    const gP = group('تقدمك');
+    const p = document.createElement('p'); p.className = 'gs-course-progress';
+    p.innerHTML = 'أنهيت <strong>' + done.length + '</strong> من <strong>' + total + '</strong> درسًا';
+    gP.appendChild(p);
+    const bar = document.createElement('div'); bar.className = 'gs-bar'; bar.dir = 'ltr';
+    const fill = document.createElement('span'); fill.style.width = (done.length/total*100) + '%';
+    bar.appendChild(fill); gP.appendChild(bar);
+    const hp = document.createElement('p'); hp.className='gs-hint'; hp.textContent='تقدمك بيتسجل على جهازك تلقائيًا.'; gP.appendChild(hp);
+    view.appendChild(gP);
+    COURSE.forEach((mod) => {
+      const modDone = mod.lessons.filter((l) => done.includes(l.id)).length;
+      const head = document.createElement('div'); head.className='gs-mod';
+      head.innerHTML = '<div class="gs-mod-level">' + mod.level + '</div><div class="gs-mod-title">' + mod.title + (modDone === mod.lessons.length ? ' ✓' : '') + '</div>';
+      view.appendChild(head);
+      mod.lessons.forEach((l) => {
+        const isDone = done.includes(l.id), isOpen = openId === l.id;
+        const card = document.createElement('div'); card.className = 'gs-lesson' + (isDone ? ' is-done' : '');
+        const headBtn = document.createElement('button'); headBtn.type='button'; headBtn.className='gs-lesson-head';
+        headBtn.innerHTML = '<span>' + (isDone ? '✓ ' : '') + l.title + '</span><span aria-hidden="true">' + (isOpen ? '−' : '+') + '</span>';
+        headBtn.onclick = () => { openId = isOpen ? '' : l.id; rebuild(); };
+        card.appendChild(headBtn);
+        if (isOpen) {
+          const body = document.createElement('div'); body.className='gs-lesson-full';
+          body.innerHTML = '<p><strong>هتتعلم:</strong> ' + l.what + '</p><p><strong>ليه مهم:</strong> ' + l.why + '</p><p><strong>مثال:</strong> ' + l.example + '</p><div class="gs-task"><strong>تمرين عملي:</strong> ' + l.task + '</div>';
+          const row = document.createElement('div'); row.className='gs-row-btns';
+          if (l.tool) {
+            const a = document.createElement('a'); a.className='gs-btn gs-primary'; a.href = '#' + l.tool; a.textContent = 'افتح ' + l.toolName;
+            row.appendChild(a);
+          }
+          const bDone = document.createElement('button'); bDone.type='button';
+          bDone.className = 'gs-btn' + (isDone ? ' gs-primary' : '');
+          bDone.textContent = isDone ? 'مكتمل ✓' : 'أنهيت الدرس';
+          bDone.onclick = () => {
+            done = done.includes(l.id) ? done.filter((x) => x !== l.id) : done.concat([l.id]);
+            saveProgress(done); rebuild();
+          };
+          row.appendChild(bDone);
+          body.appendChild(row);
+          card.appendChild(body);
+        }
+        view.appendChild(card);
+      });
+    });
+    const cl = document.createElement('p'); cl.className='gs-closing'; cl.textContent='كورس ذاتي بالكامل: اقرا، طبّق بأدوات الاستوديو، وعلّم الدرس منتهي.';
+    view.appendChild(cl);
+  }
+  rebuild();
+}
+
+/* ---------- router ---------- */
+const ROUTES = { '/': renderHome, '/editor': renderEditor, '/poster': renderPoster, '/bg': renderBg, '/logo': renderLogo, '/course': renderCourse };
+function route() {
+  const h = location.hash.replace(/^#/, '') || '/';
+  (ROUTES[h] || renderHome)();
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
